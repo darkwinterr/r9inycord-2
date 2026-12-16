@@ -25,6 +25,15 @@
 | **KeywordHighlight** | Highlights messages that contain your keywords |
 | **Raincord** | Logs incoming messages to the DevTools console |
 
+## Install
+
+1. Download the installer from the [latest release](https://github.com/darkwinterr/r9inycord-2/releases/latest):
+   **R9inycord2.Installer.exe** on Windows, or **R9inycord2.Installer.Mac.zip** on Mac.
+2. Run it, pick your Discord install and press **Install R9inycord 2**.
+3. Discord restarts. Open **User Settings** and find **R9inycord 2** on the left.
+
+R9inycord 2 updates itself from this repo, so you only need to install it once.
+
 ## Building from source
 
 You need [Git](https://git-scm.com/downloads), [Node.js](https://nodejs.org) 22 or newer, and pnpm (`npm i -g pnpm`).
