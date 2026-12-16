@@ -1,90 +1,93 @@
 name: Release
 
 on:
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: "Version tag for this release, for example v2.0.0"
-        required: true
-      notes:
-        description: "What changed (shown in the installer)"
-        required: false
-        default: ""
+    push:
+        branches:
+            - main
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: "Version tag for this release, for example v2.1.0 (leave empty for the next number)"
+                required: false
+            notes:
+                description: "What changed (shown in the installer)"
+                required: false
+                default: ""
 
 permissions:
-  contents: write
+    contents: write
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup PNPM
-        uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
-        with:
-          runtime: node@v24
-          require-lockfile: true
-      - name: Build R9inycord 2
-        env:
-          EQUICORD_REMOTE: ${{ github.repository }}
-        run: pnpm buildStandalone
-      - name: Prepare installer payload
-        env:
-          TAG: ${{ inputs.tag }}
-          NOTES: ${{ inputs.notes }}
-        run: |
-          cp dist/desktop.asar installer/payload/desktop.asar.bin
-          node -e '
-            const fs = require("fs"), crypto = require("crypto");
-            const asar = fs.readFileSync("dist/desktop.asar");
-            fs.writeFileSync("installer/payload/update.json", JSON.stringify({
-              version: process.env.TAG.replace(/^v/, ""),
-              notes: process.env.NOTES,
-              files: { "desktop.asar": crypto.createHash("sha256").update(asar).digest("hex") }
-            }, null, 2));
-          '
-      - uses: actions/upload-artifact@v4
-        with:
-          name: payload
-          path: |
-            installer/payload/
-            dist/desktop.asar
-      - name: Create the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-          NOTES: ${{ inputs.notes }}
-        run: gh release create "$TAG" dist/desktop.asar --target "$GITHUB_SHA" --title "R9inycord 2 $TAG" --notes "$NOTES"
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - name: Setup PNPM
+              uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+              with:
+                  runtime: node@v24
+                  require-lockfile: true
+            - name: Build R9inycord 2
+              env:
+                  EQUICORD_REMOTE: ${{ github.repository }}
+              run: pnpm buildStandalone
+            - name: Prepare installer payload
+              env:
+                  TAG: ${{ inputs.tag || format('v2.0.{0}', github.run_number) }}
+                  NOTES: ${{ inputs.notes || github.event.head_commit.message }}
+              run: |
+                  cp dist/desktop.asar installer/payload/desktop.asar.bin
+                  node -e '
+                    const fs = require("fs"), crypto = require("crypto");
+                    const asar = fs.readFileSync("dist/desktop.asar");
+                    fs.writeFileSync("installer/payload/update.json", JSON.stringify({
+                      version: process.env.TAG.replace(/^v/, ""),
+                      notes: process.env.NOTES,
+                      files: { "desktop.asar": crypto.createHash("sha256").update(asar).digest("hex") }
+                    }, null, 2));
+                  '
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: payload
+                  path: |
+                      installer/payload/
+                      dist/desktop.asar
+            - name: Create the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ inputs.tag || format('v2.0.{0}', github.run_number) }}
+                  NOTES: ${{ inputs.notes || github.event.head_commit.message }}
+              run: gh release create "$TAG" dist/desktop.asar --target "$GITHUB_SHA" --title "R9inycord 2 $TAG" --notes "$NOTES"
 
-  installer:
-    needs: build
-    strategy:
-      matrix:
-        include:
-          - os: windows-latest
-            cmd: npx electron-builder --win portable --publish never
-            file: release/R9inycord2.Installer.exe
-          - os: macos-latest
-            cmd: npx electron-builder --mac zip --universal --publish never
-            file: release/R9inycord2.Installer.Mac.zip
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        working-directory: installer
-        shell: bash
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: payload
-          path: ${{ github.workspace }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci
-      - run: ${{ matrix.cmd }}
-      - name: Attach to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-        run: gh release upload "$TAG" "${{ matrix.file }}" --clobber
+    installer:
+        needs: build
+        strategy:
+            matrix:
+                include:
+                    - os: windows-latest
+                      cmd: npx electron-builder --win portable --publish never
+                      file: release/R9inycord2.Installer.exe
+                    - os: macos-latest
+                      cmd: npx electron-builder --mac zip --universal --publish never
+                      file: release/R9inycord2.Installer.Mac.zip
+        runs-on: ${{ matrix.os }}
+        defaults:
+            run:
+                working-directory: installer
+                shell: bash
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/download-artifact@v4
+              with:
+                  name: payload
+                  path: ${{ github.workspace }}
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - run: npm ci
+            - run: ${{ matrix.cmd }}
+            - name: Attach to the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ inputs.tag || format('v2.0.{0}', github.run_number) }}
+              run: gh release upload "$TAG" "${{ matrix.file }}" --clobber
