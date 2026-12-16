@@ -19,10 +19,10 @@
 import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings, migratePluginToSettings, Settings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { getCustomColorString } from "@equicordplugins/customUserColors";
 import { getNameColor } from "@plugins/editUsers/data";
 import { useUserAvatarURL } from "@plugins/editUsers/images";
 import showMeYourName from "@plugins/showMeYourName";
+import { getCustomColorString } from "@r9plugins/customUserColors";
 import { Devs, EquicordDevs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { openUserProfile } from "@utils/discord";

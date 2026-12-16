@@ -85,7 +85,7 @@ export const isPluginDev = (id: string) => Object.hasOwn(VencordDevsById, id);
 export const shouldShowContributorBadge = (id: string) => isPluginDev(id) && VencordDevsById[id].badge !== false;
 
 export const isEquicordPluginDev = (id: string) => Object.hasOwn(EquicordDevsById, id) || isPluginDev(id) && Object.values(Plugins).some(p =>
-    PluginMeta[p.name]?.folderName.startsWith("src/equicordplugins/")
+    PluginMeta[p.name]?.folderName.startsWith("src/r9plugins/")
     && p.authors.some(a => a.id.toString() === id)
 );
 export const shouldShowEquicordContributorBadge = (id: string) => isEquicordPluginDev(id) && (EquicordDevsById[id] ?? VencordDevsById[id]).badge !== false;

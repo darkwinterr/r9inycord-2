@@ -32,7 +32,7 @@ interface PluginCardProps extends React.HTMLProps<HTMLDivElement> {
 export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, onMouseLeave, isNew }: PluginCardProps) {
     const settings = Settings.plugins[plugin.name];
     const pluginMeta = PluginMeta[plugin.name];
-    const isEquicordPlugin = pluginMeta.folderName.startsWith("src/equicordplugins/") ?? false;
+    const isEquicordPlugin = pluginMeta.folderName.startsWith("src/r9plugins/") ?? false;
     const isVencordPlugin = pluginMeta.folderName.startsWith("src/plugins/") ?? false;
     const isUserPlugin = pluginMeta?.userPlugin ?? false;
     const isModifiedPlugin = plugin.isModified ?? false;
@@ -94,9 +94,9 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
     const pluginInfo = [
         {
             condition: isModifiedPlugin,
-            src: "https://equicord.org/assets/icons/modified.png",
-            alt: "Modified",
-            title: "Modified Vencord Plugin"
+            src: "https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png",
+            alt: "R9inycord 2",
+            title: "R9inycord 2 Plugin"
         },
         {
             condition: isEquicordPlugin,
@@ -106,15 +106,15 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
         },
         {
             condition: isVencordPlugin,
-            src: "https://equicord.org/assets/icons/vencord.png",
-            alt: "Vencord",
-            title: "Vencord Plugin"
+            src: "https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png",
+            alt: "R9inycord 2",
+            title: "R9inycord 2 Plugin"
         },
         {
             condition: isUserPlugin,
-            src: "https://equicord.org/assets/icons/userplugin.png",
-            alt: "User",
-            title: "User Plugin"
+            src: "https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png",
+            alt: "R9inycord 2",
+            title: "R9inycord 2 Plugin"
         }
     ];
 

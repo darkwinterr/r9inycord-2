@@ -1,10 +1,10 @@
 {
     "manifest_version": 2,
     "minimum_chrome_version": "91",
-    "name": "Equicord Web",
+    "name": "R9inycord 2 Web",
     "description": "The other cutest Discord mod now in your browser",
-    "author": "Equicord",
-    "homepage_url": "https://github.com/Equicord/Equicord",
+    "author": "darkwinterr",
+    "homepage_url": "https://github.com/darkwinterr/r9inycord-2",
     "icons": {
         "16": "icons/icon-16.png",
         "32": "icons/icon-32.png",
@@ -40,7 +40,7 @@
     "web_accessible_resources": ["dist/Equicord.js", "dist/Equicord.css", "vendor/*"],
     "browser_specific_settings": {
         "gecko": {
-            "id": "firefox@equicord.org",
+            "id": "firefox@r9inycord-2",
             "strict_min_version": "142.0",
             "data_collection_permissions": {
                 "required": ["none"],
