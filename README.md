@@ -52,12 +52,8 @@ pnpm inject
 
 Client mods are against Discord's Terms of Service. Accounts are rarely banned for themes and plugins that only change what you see, but it isn't impossible. Use at your own risk.
 
-## Credits
-
-R9inycord 2 is built on **[Equicord](https://github.com/Equicord/Equicord)**, which is a fork of **[Vencord](https://github.com/Vendicated/Vencord)** by Vendicated. Credit for the original mod and its plugins goes to the Equicord and Vencord contributors.
-
 ## License
 
-R9inycord 2 is a modified version of Equicord and, like Equicord and Vencord, is licensed under the **GNU General Public License v3.0 or later**. See [LICENSE](LICENSE).
+R9inycord 2 is licensed under the **GNU General Public License v3.0 or later**. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-This project isn't affiliated with or endorsed by Discord, Equicord or Vencord.
+This project isn't affiliated with or endorsed by Discord.
