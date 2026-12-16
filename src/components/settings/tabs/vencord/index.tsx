@@ -36,7 +36,7 @@ import { openPlayground } from "./playground";
 import { WindowsMaterialSettings } from "./WindowsMaterialSettings";
 
 const DEFAULT_DONATE_IMAGE = "https://cdn.discordapp.com/emojis/1026533090627174460.png";
-const SHIGGY_DONATE_IMAGE = "https://raw.githubusercontent.com/darkwinterr/r9inycord/main/docs/logo.png";
+const SHIGGY_DONATE_IMAGE = "https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png";
 
 const VENNIE_DONATOR_IMAGE = "https://cdn.discordapp.com/emojis/1238120638020063377.png";
 const EQUICORD_DONOR_IMAGE = "https://cdn.discordapp.com/emojis/1026533090627174460.png";

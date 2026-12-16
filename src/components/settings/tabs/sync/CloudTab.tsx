@@ -39,7 +39,7 @@ import { Alerts, SearchableSelect, Select, useState } from "@webpack/common";
 const ICON_STYLE: React.CSSProperties = { width: 20, height: 20, borderRadius: 4, verticalAlign: "middle" };
 
 function EquicordIcon() {
-    return <img src="https://raw.githubusercontent.com/darkwinterr/r9inycord/main/docs/logo.png" alt="R9inycord 2" style={ICON_STYLE} />;
+    return <img src="https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png" alt="R9inycord 2" style={ICON_STYLE} />;
 }
 
 function VencordIcon() {

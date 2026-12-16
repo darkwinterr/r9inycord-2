@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/darkwinterr/r9inycord/main/docs/logo.png" width="120" alt="R9inycord 2">
+<img src="https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png" width="120" alt="R9inycord 2">
 
 # R9inycord 2
 

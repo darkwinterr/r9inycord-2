@@ -100,7 +100,7 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
         },
         {
             condition: isEquicordPlugin,
-            src: "https://raw.githubusercontent.com/darkwinterr/r9inycord/main/docs/logo.png",
+            src: "https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png",
             alt: "R9inycord 2",
             title: "R9inycord 2 Plugin"
         },
