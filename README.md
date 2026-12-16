@@ -8,6 +8,10 @@
 
 </div>
 
+> [!NOTE]
+> **Why R9inycord 2?** We're releasing R9inycord 2 so it's easier for us to push updates, including support for Discord Phoenix (Discord's new desktop app) soon.
+> The original [R9inycord](https://github.com/darkwinterr/r9inycord) won't get many updates anymore. New features and fixes go into R9inycord 2, so we recommend switching.
+
 ## Features
 
 - Hundreds of built-in plugins, plus R9inycord 2's own
