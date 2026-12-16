@@ -109,7 +109,7 @@ const enum SearchStatus {
 }
 
 export const ExcludedReasons: Record<PluginTarget, string> = {
-    desktop: "Discord Desktop app or Vesktop/Equibop",
+    desktop: "Discord Desktop app or Vesktop",
     discordDesktop: "Discord Desktop app",
     vesktop: "Vesktop/Equibop apps",
     equibop: "Vesktop/Equibop apps",

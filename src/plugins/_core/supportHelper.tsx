@@ -318,8 +318,8 @@ function DevBuildConfirmModal(props: RenderModalProps) {
                 <Paragraph>You are using a custom build of R9inycord 2, which we do not provide support for!</Paragraph>
 
                 <Paragraph className={Margins.top8}>
-                    We only provide support for <Link href="https://equicord.org/download">official builds</Link>.
-                    Either <Link href="https://equicord.org/download">switch to an official build</Link> or figure your issue out yourself.
+                    We only provide support for <Link href="https://github.com/darkwinterr/r9inycord-2/releases/latest">official builds</Link>.
+                    Either <Link href="https://github.com/darkwinterr/r9inycord-2/releases/latest">switch to an official build</Link> or figure your issue out yourself.
                 </Paragraph>
 
                 <Paragraph size="md" weight="bold" className={Margins.top8}>You will be banned from receiving support if you ignore this rule.</Paragraph>
@@ -339,7 +339,7 @@ function showUnsupportedBuildModal() {
             <div>
                 <Paragraph>You are using an externally updated R9inycord 2 version, which we do not provide support for!</Paragraph>
                 <Paragraph className={Margins.top8}>
-                    Please either switch to an <Link href="https://equicord.org/download">officially supported version of R9inycord 2</Link>, or
+                    Please either switch to an <Link href="https://github.com/darkwinterr/r9inycord-2/releases/latest">officially supported version of R9inycord 2</Link>, or
                     contact your package maintainer for support instead.
                 </Paragraph>
             </div>
@@ -585,7 +585,7 @@ export default definePlugin({
 
         return (
             <Card variant="warning" className={Margins.top8} defaultPadding>
-                Please do not private message Equicord & Vencord plugin developers for support!
+                Please do not private message plugin developers for support!
                 <br />
                 Instead, use the support channel: {Parser.parse("https://discord.com/channels/1173279886065029291/1297590739911573585")}
                 {!ChannelStore.getChannel(SUPPORT_CHANNEL_ID) && " (Click the link to join)"}

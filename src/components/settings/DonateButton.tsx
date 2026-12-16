@@ -20,6 +20,7 @@ import { Button, ButtonProps } from "@components/Button";
 import { Heart } from "@components/Heart";
 import { OpenExternalIcon } from "@components/Icons";
 import { openInviteModal } from "@utils/discord";
+import { R9_DONATE_URL, R9_INVITE_CODE, R9_REPO_URL } from "@utils/r9";
 import { showToast } from "@webpack/common";
 
 export function DonateButton({
@@ -28,7 +29,7 @@ export function DonateButton({
     variant = "none",
     ...props
 }: Partial<ButtonProps> & { equicord?: boolean; }) {
-    const link = equicord ? "https://github.com/sponsors/thororen1234" : "https://github.com/sponsors/Vendicated";
+    const link = equicord ? R9_DONATE_URL : "https://github.com/sponsors/Vendicated";
     return (
         <Button
             size="medium"
@@ -57,7 +58,8 @@ export function InviteButton({
             {...props}
             onClick={async e => {
                 e.preventDefault();
-                openInviteModal("wKgT9j2xfN").catch(() =>
+                if (!R9_INVITE_CODE) return VencordNative.native.openExternal(R9_REPO_URL);
+                openInviteModal(R9_INVITE_CODE).catch(() =>
                     showToast({ text: "Invalid or expired invite" }),
                 );
             }}

@@ -15,6 +15,7 @@ import { PluginCard } from "@components/settings/tabs/plugins/PluginCard";
 import { Text } from "@components/Text";
 import { ChangeList } from "@utils/ChangeList";
 import { classNameFactory } from "@utils/css";
+import { R9_DONATE_URL } from "@utils/r9";
 import { useForceUpdater } from "@utils/react";
 import { RenderModalProps } from "@vencord/discord-types";
 import { closeModal, Modal, openModal, Tooltip, useMemo } from "@webpack/common";
@@ -135,7 +136,7 @@ function NewPluginsModal({ modalProps, newPlugins, newSettings }: ModalComponent
                     </Text>
                     <br />
                     <Notice.Info className={cl("notice")}>
-                        Equicord is Open Source Software. If you enjoy using it, consider supporting us <Link href="https://github.com/sponsors/thororen1234" target="_blank" rel="noopener noreferrer">here</Link>.
+                        R9inycord 2 is Open Source Software. If you enjoy using it, consider supporting it <Link href={R9_DONATE_URL} target="_blank" rel="noopener noreferrer">here</Link>.
                     </Notice.Info>
                 </>
             }

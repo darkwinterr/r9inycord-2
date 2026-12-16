@@ -112,10 +112,10 @@ function BadgeDirectoryDetailContent({
             <div className="vc-badge-directory-section vc-badge-directory-translator vc-badge-directory-dark">
                 <SpecialCard
                     className="vc-special-card-dark"
-                    subtitle={isSelf ? "Thank you for translating!" : "This user is an Equicord translator!"}
+                    subtitle={isSelf ? "Thank you for translating!" : "This user is a translator!"}
                     description={isSelf
-                        ? "Awarded for helping expand Equicord's language support."
-                        : "Awarded to contributors who expand Equicord's language support by translating content for the community."}
+                        ? "Awarded for helping expand R9inycord 2's language support."
+                        : "Awarded to contributors who expand R9inycord 2's language support by translating content for the community."}
                     cardImage={TRANSLATOR_IMAGE}
                     backgroundImage={DONOR_BACKGROUND_IMAGE}
                     backgroundColor="#232428"
@@ -136,13 +136,13 @@ function BadgeDirectoryDetailContent({
                     title={donorType === "equicord" ? undefined : "Donations"}
                     subtitle={isSelf
                         ? "Thank you for donating!"
-                        : donorType === "equicord" ? "This user is an Equicord donor!" : "This user is a Vencord donor!"}
+                        : donorType === "equicord" ? "This user is a donor!" : "This user is a Vencord donor!"}
                     description={isSelf
                         ? (donorType === "equicord"
-                            ? "Manage your perks by making a ticket in Equicord's server."
+                            ? "Thank you for your support!"
                             : "Manage your perks by messaging @vending.machine.")
                         : (donorType === "equicord"
-                            ? "Support Equicord to get your own badge and perks!"
+                            ? "Support R9inycord 2 to get your own badge and perks!"
                             : "Support Vencord to get your own badge and perks!")}
                     cardImage={donorType === "equicord" ? EQUICORD_DONOR_IMAGE : VENNIE_DONATOR_IMAGE}
                     backgroundImage={DONOR_BACKGROUND_IMAGE}

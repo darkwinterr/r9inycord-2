@@ -82,3 +82,27 @@
     display: grid;
     gap: 8px;
 }
+
+/* R9inycord 2 colors, taken from the logo */
+.vc-settings-tab,
+.vc-plugins-settings {
+    --r9-purple: #886bbf;
+    --r9-purple-hover: #7a5db0;
+    --r9-lavender: #c3a0eb;
+
+    --brand-500: var(--r9-purple);
+    --brand-560: var(--r9-purple-hover);
+    --text-link: var(--r9-lavender);
+    --switch-background-selected-default: var(--r9-purple);
+    --switch-background-selected-hover: var(--r9-purple-hover);
+    --switch-border-selected-default: var(--r9-purple);
+    --switch-border-selected-hover: var(--r9-purple-hover);
+    --control-primary-background-default: var(--r9-purple);
+    --control-primary-background-hover: var(--r9-purple-hover);
+    --control-primary-border-default: var(--r9-purple);
+    --control-primary-border-hover: var(--r9-purple-hover);
+    --icon-feedback-info: var(--r9-lavender);
+    --text-feedback-info: var(--r9-lavender);
+    --background-feedback-mod-info: color-mix(in srgb, var(--r9-purple) 16%, transparent);
+    --border-feedback-info: var(--r9-purple);
+}
