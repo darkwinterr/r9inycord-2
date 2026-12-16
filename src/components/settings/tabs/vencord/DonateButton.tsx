@@ -8,6 +8,7 @@ import { Flex } from "@components/Flex";
 import { DonateButton, InviteButton } from "@components/settings/DonateButton";
 import BadgeAPI from "@plugins/_api/badges";
 import { DONOR_ROLE_ID, VC_GUILD_ID } from "@utils/constants";
+import { R9_INVITE_CODE } from "@utils/r9";
 import { GuildMemberStore } from "@webpack/common";
 
 export const isDonor = (userId: string) => !!(
@@ -22,9 +23,9 @@ export function DonateButtonComponent({ donated = false }) {
                 equicord={true}
                 className={!donated ? "vc-donate-support-button" : ""}
                 style={{ marginTop: "1em" }} />
-            <InviteButton
+            {R9_INVITE_CODE && <InviteButton
                 className={!donated ? "vc-invite-support-button" : ""}
-                style={{ marginTop: "1em" }} />
+                style={{ marginTop: "1em" }} />}
         </Flex>
     );
 }

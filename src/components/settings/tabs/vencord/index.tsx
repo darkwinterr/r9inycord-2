@@ -204,7 +204,7 @@ function EquicordSettings() {
             ) : (
                 <SpecialCard
                     title="Support R9inycord 2"
-                    description="Enjoying R9inycord 2? Please consider supporting it by donating!"
+                    description="Enjoying R9inycord 2? Check it out on GitHub and give it a star!"
                     cardImage={donateImage}
                     backgroundImage={DONOR_BACKGROUND_IMAGE}
                     backgroundColor="#886bbf"

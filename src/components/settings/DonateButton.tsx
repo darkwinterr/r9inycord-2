@@ -18,7 +18,7 @@
 
 import { Button, ButtonProps } from "@components/Button";
 import { Heart } from "@components/Heart";
-import { OpenExternalIcon } from "@components/Icons";
+import { GithubIcon, OpenExternalIcon } from "@components/Icons";
 import { openInviteModal } from "@utils/discord";
 import { R9_DONATE_URL, R9_INVITE_CODE, R9_REPO_URL } from "@utils/r9";
 import { showToast } from "@webpack/common";
@@ -39,8 +39,8 @@ export function DonateButton({
             onClick={() => VencordNative.native.openExternal(link)}
             className={className || "vc-donate-button"}
         >
-            <Heart />
-            Donate
+            {equicord ? <GithubIcon height={18} width={18} /> : <Heart />}
+            {equicord ? "GitHub" : "Donate"}
         </Button>
     );
 }
