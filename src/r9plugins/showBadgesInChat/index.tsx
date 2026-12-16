@@ -58,7 +58,7 @@ function CheckBadge({ badge, author }: { badge: string; author: User; }): JSX.El
                         className={roleIcon}
                         name="Contributor"
                         size={20}
-                        src={"https://equicord.org/assets/favicon.png"}
+                        src={"https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png"}
                     />
                 </span>
             ) : null;

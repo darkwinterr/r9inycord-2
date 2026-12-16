@@ -259,8 +259,8 @@ function CustomInstanceAboutComponent() {
     if (!cspAllowed)
         return (
             <Card variant="warning">
-                <Heading className={Margins.bottom8}>Allow Vencord to connect to ListenBrainz instance</Heading>
-                <Paragraph>To use your custom ListenBrainz instance, you must first allow Vencord to connect to it.</Paragraph>
+                <Heading className={Margins.bottom8}>Allow R9inycord 2 to connect to ListenBrainz instance</Heading>
+                <Paragraph>To use your custom ListenBrainz instance, you must first allow R9inycord 2 to connect to it.</Paragraph>
                 <Button
                     size="small"
                     className={Margins.top8}
@@ -300,7 +300,7 @@ export default definePlugin({
                     <Flex flexDirection="column" gap="0.5em">
                         <Heading tag="h4">About Last.fm API keys</Heading>
                         <Paragraph>To get an API key, you need a Last.fm Pro subscription ($5/month). If you have Pro, make an API key and enter it into the settings.</Paragraph>
-                        <Paragraph>For people without Pro, Vencord tries to scrape the data from Last.fm. This may be less reliable than using your own API key.</Paragraph>
+                        <Paragraph>For people without Pro, R9inycord 2 tries to scrape the data from Last.fm. This may be less reliable than using your own API key.</Paragraph>
                     </Flex>
 
                     <Flex flexDirection="column" gap="0.5em" className={Margins.top20}>

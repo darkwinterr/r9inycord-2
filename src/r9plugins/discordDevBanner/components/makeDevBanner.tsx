@@ -10,13 +10,13 @@ import { gitHashShort } from "@shared/vencordUserAgent";
 import { React } from "@webpack/common";
 import { JSX } from "react";
 
-import { ChromiumIcon, ClientIcon, DevBannerIcon, DiscordIcon, ElectronIcon, EquicordIcon, names, settings } from ".";
+import { ChromiumIcon, ClientIcon, DevBannerIcon, DiscordIcon, ElectronIcon, names, settings } from ".";
 
 export function makeDevBanner(state?: string): string | JSX.Element {
     const { RELEASE_CHANNEL, BUILD_NUMBER, VERSION_HASH } = window.GLOBAL_ENV;
     const buildChannel = names[RELEASE_CHANNEL] || RELEASE_CHANNEL.charAt(0).toUpperCase() + RELEASE_CHANNEL.slice(1);
     const { chromiumVersion, electronVersion, getVersionInfo } = SettingsPlugin;
-    const format = settings.store.format ?? "{devbannerIcon} {buildChannel} {buildNumber} ({buildHash}) | {equicordIcon} {equicordName} {equicordVersion} ({equicordHash})";
+    const format = settings.store.format ?? "{devbannerIcon} {buildChannel} {buildNumber} ({buildHash}) | {r9Icon} {r9Name} {r9Version} ({r9Hash})";
     const baseFormat = state ?? format;
 
     const clientInfo = detectClient();
@@ -25,9 +25,10 @@ export function makeDevBanner(state?: string): string | JSX.Element {
         .replace(/{buildChannel}/g, buildChannel)
         .replace(/{buildNumber}/g, BUILD_NUMBER)
         .replace(/{buildHash}/g, VERSION_HASH.slice(0, 9))
-        .replace(/{equicordVersion}/g, VERSION)
-        .replace(/{equicordHash}/g, gitHashShort)
-        .replace(/{equicordPlatform}/g, getVersionInfo(false))
+        .replace(/\{(?:r9|equicord)Name\}/g, "R9inycord 2")
+        .replace(/\{(?:r9|equicord)Version\}/g, VERSION)
+        .replace(/\{(?:r9|equicord)Hash\}/g, gitHashShort)
+        .replace(/\{(?:r9|equicord)Platform\}/g, getVersionInfo(false))
         .replace(/{electronVersion}/g, electronVersion)
         .replace(/{chromiumVersion}/g, chromiumVersion)
         .replace(/{clientName}/g, clientInfo.name)
@@ -44,8 +45,9 @@ export function makeDevBanner(state?: string): string | JSX.Element {
         switch (part) {
             case "{discordIcon}":
                 return <span key={`icon-discord-${i}`} className="vc-discord-dev-banner-icons"><DiscordIcon /></span>;
+            case "{r9Icon}":
             case "{equicordIcon}":
-                return <span key={`icon-equicord-${i}`} className="vc-discord-dev-banner-icons"><EquicordIcon /></span>;
+                return <span key={`icon-r9-${i}`} className="vc-discord-dev-banner-icons"><img src="https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png" alt="" height={16} width={16} style={{ borderRadius: 4 }} /></span>;
             case "{electronIcon}":
                 return <span key={`icon-electron-${i}`} className="vc-discord-dev-banner-icons"><ElectronIcon /></span>;
             case "{chromiumIcon}":

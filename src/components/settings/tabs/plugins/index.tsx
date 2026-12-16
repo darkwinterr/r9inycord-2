@@ -111,9 +111,9 @@ const enum SearchStatus {
 export const ExcludedReasons: Record<PluginTarget, string> = {
     desktop: "Discord Desktop app or Vesktop",
     discordDesktop: "Discord Desktop app",
-    vesktop: "Vesktop/Equibop apps",
-    equibop: "Vesktop/Equibop apps",
-    web: "Vesktop/Equibop apps & Discord web",
+    vesktop: "Vesktop app",
+    equibop: "Vesktop app",
+    web: "Vesktop app & Discord web",
     dev: "Developer version of R9inycord 2",
     browser: "Web Browser version of R9inycord 2"
 };

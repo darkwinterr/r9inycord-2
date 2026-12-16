@@ -13,7 +13,7 @@ export const settings = definePluginSettings({
     format: {
         component: ({ setValue }) => FormatSetting(setValue),
         type: OptionType.COMPONENT,
-        default: "{equicordIcon} R9inycord 2 {equicordVersion} ({equicordHash})",
+        default: "{r9Icon} R9inycord 2 {r9Version} ({r9Hash})",
         restartNeeded: true
     }
 });
@@ -34,14 +34,10 @@ export const settingVariables = [
     "{buildHash} - Discord build hash (e.g. 123456789)",
     "",
     "R9inycord 2 Variables:",
-    "{equicordIcon} - R9inycord 2 icon",
-    "{equicordVersion} - Version of R9inycord 2 (e.g. 1.0.0)",
-    "{equicordHash} - R9inycord 2 build hash (e.g. 123456789)",
-    "{equicordPlatform} - Platform R9inycord 2 is running on (e.g. Dev Build)",
-    "",
-    "Equibop Specific Variables:",
-    "{equibopHash} - Equibop build hash (e.g. 123456789)",
-    "{equibopPlatform} - Platform Equibop is running on (e.g. Dev Build)",
+    "{r9Icon} - R9inycord 2 icon",
+    "{r9Version} - Version of R9inycord 2 (e.g. 1.0.0)",
+    "{r9Hash} - R9inycord 2 build hash (e.g. 123456789)",
+    "{r9Platform} - Platform R9inycord 2 is running on (e.g. Dev Build)",
     "",
     "Client Variables:",
     "{clientIcon} - Desktop icon",

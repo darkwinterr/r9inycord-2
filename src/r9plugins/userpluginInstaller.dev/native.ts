@@ -169,7 +169,7 @@ async function build(): Promise<any> {
         });
         proc.once("close", () => {
             if (proc.exitCode !== 0) {
-                reject("Failed to build Vencord, try building from console");
+                reject("Failed to build R9inycord 2, try building from console");
             }
             resolve("Success");
         });
