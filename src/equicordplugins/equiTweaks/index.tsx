@@ -19,12 +19,12 @@ import { findByCodeLazy } from "@webpack";
 import { ApplicationCommandIndexStore, Constants, ExpressionPickerStore, Menu, React, RestAPI, SafetyHubStore, SettingsRouter, UserGuildSettingsStore, UserStore, useStateFromStores, VoiceStateStore } from "@webpack/common";
 import { ComponentType } from "react";
 
-migratePluginSettings("EquiTweaks", "EquicordHelper");
-migratePluginToSettings(true, "EquiTweaks", "NoBulletPoints", "noBulletPoints");
-migratePluginToSettings(true, "EquiTweaks", "NoModalAnimation", "noModalAnimation");
-migratePluginToSettings(true, "EquiTweaks", "GuildTagSettings", "disableAdoptTagPrompt");
-migratePluginToSettings(true, "EquiTweaks", "ShowAllBadges", "showAllBadges");
-migratePluginToSettings(true, "EquiTweaks", "GifPickerTyping", "gifPickerTyping");
+migratePluginSettings("R9Tweaks", "EquiTweaks", "EquicordHelper");
+migratePluginToSettings(true, "R9Tweaks", "NoBulletPoints", "noBulletPoints");
+migratePluginToSettings(true, "R9Tweaks", "NoModalAnimation", "noModalAnimation");
+migratePluginToSettings(true, "R9Tweaks", "GuildTagSettings", "disableAdoptTagPrompt");
+migratePluginToSettings(true, "R9Tweaks", "ShowAllBadges", "showAllBadges");
+migratePluginToSettings(true, "R9Tweaks", "GifPickerTyping", "gifPickerTyping");
 
 const fetchSafetyHub: () => Promise<void> = findByCodeLazy("SAFETY_HUB_FETCH_START");
 
@@ -199,7 +199,7 @@ const settings = definePluginSettings({
 });
 
 export default definePlugin({
-    name: "EquiTweaks",
+    name: "R9Tweaks",
     description: "A collection of small tweaks and fixes for Discord.",
     tags: ["Appearance", "Commands", "Utility"],
     dependencies: ["CommandsAPI", "HeaderBarAPI"],

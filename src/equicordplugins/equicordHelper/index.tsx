@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { definePluginSettings, Settings } from "@api/Settings";
+import { definePluginSettings, migratePluginSettings, Settings } from "@api/Settings";
 import { ConfirmModal } from "@components/ConfirmModal";
 import { Devs, EquicordDevs, GUILD_ID, SUPPORT_CHANNEL_ID, SUPPORT_CHANNEL_IDS, VC_SUPPORT_CHANNEL_IDS } from "@utils/constants";
 import { isAnyPluginDev } from "@utils/misc";
@@ -47,8 +47,10 @@ function UnofficialGuildModal(props: RenderModalProps) {
 let clicked = false;
 let warnedUnofficial = false;
 
+migratePluginSettings("R9inycordHelper", "EquicordHelper");
+
 export default definePlugin({
-    name: "EquicordHelper",
+    name: "R9inycordHelper",
     description: "Used to provide support and fix discord caused crashes.",
     tags: ["Utility"],
     dependencies: ["MessageAccessoriesAPI"],

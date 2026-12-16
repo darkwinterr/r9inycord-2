@@ -5,7 +5,7 @@
  */
 
 import { AudioPlayerInterface, createAudioPlayer } from "@api/AudioPlayer";
-import { definePluginSettings } from "@api/Settings";
+import { definePluginSettings, migratePluginSettings } from "@api/Settings";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -30,8 +30,10 @@ const settings = definePluginSettings({
     }
 });
 
+migratePluginSettings("Croissant", "Equissant");
+
 export default definePlugin({
-    name: "Equissant",
+    name: "Croissant",
     description: "Crossant every specified amount of clicks :trolley:",
     tags: ["Fun"],
     authors: [Devs.SomeAspy, Devs.thororen],

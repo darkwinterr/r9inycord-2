@@ -53,7 +53,7 @@ export const PluginButtons = ErrorBoundary.wrap(function PluginCards({ message }
                         const success = await toggleEnabled(matchedPlugin);
                         if (success) showToast({ text: `${label}`, variant: "success" });
                     } catch (e) {
-                        new Logger("EquicordHelper").error("Error while toggling:", e);
+                        new Logger("R9inycordHelper").error("Error while toggling:", e);
                         showToast({ text: `Failed to ${label.toLowerCase()}`, variant: "critical" });
                     }
                 }}

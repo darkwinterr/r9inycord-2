@@ -73,9 +73,9 @@ function VencordPopoutButton() {
     );
 }
 
-migratePluginSettings("EquicordToolbox", "VencordToolbox");
+migratePluginSettings("R9inycordToolbox", "EquicordToolbox", "VencordToolbox");
 export default definePlugin({
-    name: "EquicordToolbox",
+    name: "R9inycordToolbox",
     description: "Adds a button next to the inbox button in the channel header that houses R9inycord 2 quick actions",
     tags: ["Voice", "Accessibility"],
     authors: [Devs.Ven, Devs.AutumnVN],
