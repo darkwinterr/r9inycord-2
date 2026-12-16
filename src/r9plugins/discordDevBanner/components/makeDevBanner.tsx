@@ -1,0 +1,67 @@
+/*
+ * Vencord, a Discord client mod
+ * Copyright (c) 2025 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import SettingsPlugin from "@plugins/_core/settings";
+import { detectClient } from "@plugins/_core/supportHelper";
+import { gitHashShort } from "@shared/vencordUserAgent";
+import { React } from "@webpack/common";
+import { JSX } from "react";
+
+import { ChromiumIcon, ClientIcon, DevBannerIcon, DiscordIcon, ElectronIcon, names, settings } from ".";
+
+export function makeDevBanner(state?: string): string | JSX.Element {
+    const { RELEASE_CHANNEL, BUILD_NUMBER, VERSION_HASH } = window.GLOBAL_ENV;
+    const buildChannel = names[RELEASE_CHANNEL] || RELEASE_CHANNEL.charAt(0).toUpperCase() + RELEASE_CHANNEL.slice(1);
+    const { chromiumVersion, electronVersion, getVersionInfo } = SettingsPlugin;
+    const format = settings.store.format ?? "{devbannerIcon} {buildChannel} {buildNumber} ({buildHash}) | {r9Icon} {r9Name} {r9Version} ({r9Hash})";
+    const baseFormat = state ?? format;
+
+    const clientInfo = detectClient();
+
+    const replaced = baseFormat
+        .replace(/{buildChannel}/g, buildChannel)
+        .replace(/{buildNumber}/g, BUILD_NUMBER)
+        .replace(/{buildHash}/g, VERSION_HASH.slice(0, 9))
+        .replace(/\{(?:r9|equicord)Name\}/g, "R9inycord 2")
+        .replace(/\{(?:r9|equicord)Version\}/g, VERSION)
+        .replace(/\{(?:r9|equicord)Hash\}/g, gitHashShort)
+        .replace(/\{(?:r9|equicord)Platform\}/g, getVersionInfo(false))
+        .replace(/{electronVersion}/g, electronVersion)
+        .replace(/{chromiumVersion}/g, chromiumVersion)
+        .replace(/{clientName}/g, clientInfo.name)
+        .replace(/{clientVersion}/g, `v${clientInfo?.version ?? "0.0.0"}`)
+        .replace(/{equibopHash}/g, clientInfo.shortHash ?? "Not Supported")
+        .replace(/{equibopPlatform}/g, `v${clientInfo?.dev ? "Dev Build" : "Standalone"}`)
+        .replace(/\\n|{newline}/g, "__NEWLINE__");
+
+    if (!replaced.includes("__NEWLINE__") && !/{.*Icon}/.test(baseFormat)) {
+        return replaced;
+    }
+
+    const parts = replaced.split(/({.*?}|__NEWLINE__)/).filter(Boolean).map((part, i) => {
+        switch (part) {
+            case "{discordIcon}":
+                return <span key={`icon-discord-${i}`} className="vc-discord-dev-banner-icons"><DiscordIcon /></span>;
+            case "{r9Icon}":
+            case "{equicordIcon}":
+                return <span key={`icon-r9-${i}`} className="vc-discord-dev-banner-icons"><img src="https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/logo.png" alt="" height={16} width={16} style={{ borderRadius: 4 }} /></span>;
+            case "{electronIcon}":
+                return <span key={`icon-electron-${i}`} className="vc-discord-dev-banner-icons"><ElectronIcon /></span>;
+            case "{chromiumIcon}":
+                return <span key={`icon-chromium-${i}`} className="vc-discord-dev-banner-icons"><ChromiumIcon /></span>;
+            case "{devbannerIcon}":
+                return <span key={`icon-dev-${i}`} className="vc-discord-dev-banner-icons"><DevBannerIcon /></span>;
+            case "{clientIcon}":
+                return <span key={`icon-dev-${i}`} className="vc-discord-dev-banner-icons"><ClientIcon /></span>;
+            case "__NEWLINE__":
+                return <br key={`br-${i}`} />;
+            default:
+                return <React.Fragment key={`text-${i}`}>{part}</React.Fragment>;
+        }
+    });
+
+    return <div style={{ display: "inline" }}>{parts}</div>;
+}
