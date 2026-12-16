@@ -6,6 +6,8 @@
 
 **A Discord client mod with its own theme and plugins.**
 
+[Website](https://darkwinterr.github.io/r9inycord/) · [Download](https://github.com/darkwinterr/r9inycord-2/releases/latest) · [Plugins](https://darkwinterr.github.io/r9inycord/plugins.html)
+
 </div>
 
 > [!NOTE]
