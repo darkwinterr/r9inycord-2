@@ -78,7 +78,7 @@ function BadgeDirectoryDetailContent({
     }, [isContributor, targetUserId, user?.username]);
 
     if (isContributor) {
-        const ContributedHyperLink = <Link href="https://github.com/darkwinterr/r9inycord-2">contributed</Link>;
+        const ContributedHyperLink = <Link href="https://github.com/r9inly/r9inycord-2">contributed</Link>;
 
         return (
             <div className="vc-badge-directory-section">

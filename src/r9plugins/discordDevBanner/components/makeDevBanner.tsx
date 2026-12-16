@@ -47,7 +47,7 @@ export function makeDevBanner(state?: string): string | JSX.Element {
                 return <span key={`icon-discord-${i}`} className="vc-discord-dev-banner-icons"><DiscordIcon /></span>;
             case "{r9Icon}":
             case "{equicordIcon}":
-                return <span key={`icon-r9-${i}`} className="vc-discord-dev-banner-icons"><img src="https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png" alt="" height={16} width={16} style={{ borderRadius: 4 }} /></span>;
+                return <span key={`icon-r9-${i}`} className="vc-discord-dev-banner-icons"><img src="https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/logo.png" alt="" height={16} width={16} style={{ borderRadius: 4 }} /></span>;
             case "{electronIcon}":
                 return <span key={`icon-electron-${i}`} className="vc-discord-dev-banner-icons"><ElectronIcon /></span>;
             case "{chromiumIcon}":

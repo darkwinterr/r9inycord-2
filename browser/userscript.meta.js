@@ -2,10 +2,10 @@
 // @name            R9inycord 2
 // @description     A Discord client mod - Web version
 // @version         %version%
-// @author          darkwinterr (https://github.com/darkwinterr)
-// @namespace       https://github.com/darkwinterr/r9inycord-2
-// @supportURL      https://github.com/darkwinterr/r9inycord-2
-// @icon            https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png
+// @author          r9inly (https://github.com/r9inly)
+// @namespace       https://github.com/r9inly/r9inycord-2
+// @supportURL      https://github.com/r9inly/r9inycord-2
+// @icon            https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/logo.png
 // @license         GPL-3.0
 // @match           *://*.discord.com/*
 // @grant           GM_xmlhttpRequest

@@ -94,25 +94,25 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
     const pluginInfo = [
         {
             condition: isModifiedPlugin,
-            src: "https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png",
+            src: "https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/logo.png",
             alt: "R9inycord 2",
             title: "R9inycord 2 Plugin"
         },
         {
             condition: isEquicordPlugin,
-            src: "https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png",
+            src: "https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/logo.png",
             alt: "R9inycord 2",
             title: "R9inycord 2 Plugin"
         },
         {
             condition: isVencordPlugin,
-            src: "https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png",
+            src: "https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/logo.png",
             alt: "R9inycord 2",
             title: "R9inycord 2 Plugin"
         },
         {
             condition: isUserPlugin,
-            src: "https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png",
+            src: "https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/logo.png",
             alt: "R9inycord 2",
             title: "R9inycord 2 Plugin"
         }

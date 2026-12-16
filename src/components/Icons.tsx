@@ -1193,7 +1193,7 @@ export function HammerAndChiselIcon(props: IconProps) {
 export function EquicordIcon({ height = 24, width = 24, className }: IconProps) {
     return (
         <img
-            src="https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png"
+            src="https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/logo.png"
             alt=""
             height={height}
             width={width}

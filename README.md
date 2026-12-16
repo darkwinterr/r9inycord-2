@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png" width="128" alt="R9inycord 2 logo">
+<img src="https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/logo.png" width="128" alt="R9inycord 2 logo">
 
 # R9inycord 2
 
 **A Discord client mod with its own look, hundreds of plugins, and updates that install themselves.**
 
-[![Latest release](https://img.shields.io/github/v/release/darkwinterr/r9inycord-2?label=latest&color=886bbf&style=flat-square)](https://github.com/darkwinterr/r9inycord-2/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/darkwinterr/r9inycord-2/total?color=886bbf&style=flat-square)](https://github.com/darkwinterr/r9inycord-2/releases)
+[![Latest release](https://img.shields.io/github/v/release/r9inly/r9inycord-2?label=latest&color=886bbf&style=flat-square)](https://github.com/r9inly/r9inycord-2/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/r9inly/r9inycord-2/total?color=886bbf&style=flat-square)](https://github.com/r9inly/r9inycord-2/releases)
 [![License](https://img.shields.io/badge/license-GPL--3.0-886bbf?style=flat-square)](LICENSE)
 [![Platforms](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-2e2e30?style=flat-square)](#install)
 
-[**Website**](https://darkwinterr.github.io/r9inycord/) · [**Download**](https://github.com/darkwinterr/r9inycord-2/releases/latest) · [**Plugins**](https://darkwinterr.github.io/r9inycord/plugins.html) · [**Docs**](https://darkwinterr.github.io/r9inycord/docs.html) · [**Phoenix (testing)**](https://github.com/darkwinterr/r9inycord-phoenix)
+[**Website**](https://r9inly.github.io/r9inycord/) · [**Download**](https://github.com/r9inly/r9inycord-2/releases/latest) · [**Plugins**](https://r9inly.github.io/r9inycord/plugins.html) · [**Docs**](https://r9inly.github.io/r9inycord/docs.html) · [**Phoenix (testing)**](https://github.com/r9inly/r9inycord-phoenix)
 
 </div>
 
@@ -24,7 +24,7 @@ Discord now ships two desktop apps. R9inycord 2 has a version for each.
 | Your Discord | Use | Status |
 | --- | --- | --- |
 | The regular Discord app (most people) | **R9inycord 2** (this repo) | ✅ Stable |
-| Discord Phoenix, the new app (turned on in Discord's settings) | [**R9inycord 2 for Phoenix**](https://github.com/darkwinterr/r9inycord-phoenix) | 🧪 In testing |
+| Discord Phoenix, the new app (turned on in Discord's settings) | [**R9inycord 2 for Phoenix**](https://github.com/r9inly/r9inycord-phoenix) | 🧪 In testing |
 
 Not sure? If your Discord's version at the bottom of **User Settings** starts with `2.0.` and says `phoenix`, you're on Phoenix. Otherwise you're on the regular app.
 
@@ -35,14 +35,14 @@ Not sure? If your Discord's version at the bottom of **User Settings** starts wi
 
 ### Windows
 
-1. Download **[R9inycord2.Installer.exe](https://github.com/darkwinterr/r9inycord-2/releases/latest/download/R9inycord2.Installer.exe)**.
+1. Download **[R9inycord2.Installer.exe](https://github.com/r9inly/r9inycord-2/releases/latest/download/R9inycord2.Installer.exe)**.
 2. Open it. If Windows says **Windows protected your PC**, press **More info**, then **Run anyway**.
 3. Check that **Installing into** shows the Discord you use, then press **Install R9inycord 2**.
 4. Discord restarts. Open **User Settings** and find **R9inycord 2** on the left.
 
 ### macOS
 
-1. Download **[R9inycord2.Installer.Mac.zip](https://github.com/darkwinterr/r9inycord-2/releases/latest/download/R9inycord2.Installer.Mac.zip)** and unzip it.
+1. Download **[R9inycord2.Installer.Mac.zip](https://github.com/r9inly/r9inycord-2/releases/latest/download/R9inycord2.Installer.Mac.zip)** and unzip it.
 2. Right-click the app and choose **Open**, then **Open** again. You only need to do this once.
 3. If your Mac asks, allow it under **System Settings → Privacy & Security → App Management**.
 4. Press **Install R9inycord 2**. Discord restarts with R9inycord 2 inside.
@@ -57,7 +57,7 @@ Not sure? If your Discord's version at the bottom of **User Settings** starts wi
 <td width="50%" valign="top">
 
 ### 🧩 Hundreds of plugins
-Turn features on one at a time under **R9inycord 2 → Plugins**: message logging, silent typing, translation, better folders, Spotify controls, custom themes and much more. Browse them all on the [plugins page](https://darkwinterr.github.io/r9inycord/plugins.html).
+Turn features on one at a time under **R9inycord 2 → Plugins**: message logging, silent typing, translation, better folders, Spotify controls, custom themes and much more. Browse them all on the [plugins page](https://r9inly.github.io/r9inycord/plugins.html).
 
 </td>
 <td width="50%" valign="top">
@@ -133,14 +133,14 @@ Close Discord. Open the R9inycord 2 settings folder (the installer's **Advanced 
 Open the installer and press **Uninstall**. To also delete your settings, use **Advanced → Open folder** in the installer and delete that folder.
 </details>
 
-Something else? [Open an issue](https://github.com/darkwinterr/r9inycord-2/issues).
+Something else? [Open an issue](https://github.com/r9inly/r9inycord-2/issues).
 
 ## Build it yourself
 
 You need [Git](https://git-scm.com/downloads), [Node.js](https://nodejs.org) 22 or newer, and pnpm (`npm i -g pnpm`).
 
 ```sh
-git clone https://github.com/darkwinterr/r9inycord-2
+git clone https://github.com/r9inly/r9inycord-2
 cd r9inycord-2
 pnpm install --frozen-lockfile
 pnpm build

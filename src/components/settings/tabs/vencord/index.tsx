@@ -35,7 +35,7 @@ import { NotificationSection } from "./NotificationSettings";
 import { openPlayground } from "./playground";
 import { WindowsMaterialSettings } from "./WindowsMaterialSettings";
 
-const SHIGGY_DONATE_IMAGE = "https://raw.githubusercontent.com/darkwinterr/r9inycord-2/main/assets/logo.png";
+const SHIGGY_DONATE_IMAGE = "https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/logo.png";
 
 const VENNIE_DONATOR_IMAGE = "https://cdn.discordapp.com/emojis/1238120638020063377.png";
 const EQUICORD_DONOR_IMAGE = "https://cdn.discordapp.com/emojis/1026533090627174460.png";

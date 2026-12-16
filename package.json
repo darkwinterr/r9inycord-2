@@ -3,15 +3,15 @@
     "version": "1.15.22.1",
     "private": "true",
     "description": "A Discord client mod with its own theme and plugins",
-    "homepage": "https://github.com/darkwinterr/r9inycord-2#readme",
+    "homepage": "https://github.com/r9inly/r9inycord-2#readme",
     "bugs": {
-        "url": "https://github.com/darkwinterr/r9inycord-2/issues"
+        "url": "https://github.com/r9inly/r9inycord-2/issues"
     },
     "license": "GPL-3.0-or-later",
-    "author": "darkwinterr",
+    "author": "r9inly",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/darkwinterr/r9inycord-2.git"
+        "url": "git+https://github.com/r9inly/r9inycord-2.git"
     },
     "scripts": {
         "build": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/build.mjs",
