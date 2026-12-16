@@ -57,7 +57,7 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
                   TAG: ${{ inputs.tag || format('v2.0.{0}', github.run_number) }}
                   NOTES: ${{ inputs.notes || github.event.head_commit.message }}
-              run: gh release create "$TAG" dist/desktop.asar --target "$GITHUB_SHA" --title "R9inycord 2 $TAG" --notes "$NOTES"
+              run: gh release create "$TAG" dist/desktop.asar --draft --target "$GITHUB_SHA" --title "R9inycord 2 $TAG" --notes "$NOTES"
 
     installer:
         needs: build
@@ -91,3 +91,16 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
                   TAG: ${{ inputs.tag || format('v2.0.{0}', github.run_number) }}
               run: gh release upload "$TAG" "${{ matrix.file }}" --clobber
+
+    # The release stays a draft until both installers are attached, so "latest" never points
+    # at a release without them and download links never break.
+    publish:
+        needs: installer
+        runs-on: ubuntu-latest
+        steps:
+            - name: Publish the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  TAG: ${{ inputs.tag || format('v2.0.{0}', github.run_number) }}
+              run: gh release edit "$TAG" --draft=false --latest
