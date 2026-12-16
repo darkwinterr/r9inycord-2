@@ -101,8 +101,8 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
         {
             condition: isEquicordPlugin,
             src: "https://raw.githubusercontent.com/darkwinterr/r9inycord/main/docs/logo.png",
-            alt: "R9inycord",
-            title: "R9inycord Plugin"
+            alt: "R9inycord 2",
+            title: "R9inycord 2 Plugin"
         },
         {
             condition: isVencordPlugin,

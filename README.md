@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/darkwinterr/r9inycord/main/docs/logo.png" width="120" alt="R9inycord">
+<img src="https://raw.githubusercontent.com/darkwinterr/r9inycord/main/docs/logo.png" width="120" alt="R9inycord 2">
 
-# R9inycord
+# R9inycord 2
 
 **A Discord client mod with its own theme and plugins.**
 
@@ -10,12 +10,12 @@
 
 ## Features
 
-- Hundreds of built-in plugins, plus R9inycord's own
+- Hundreds of built-in plugins, plus R9inycord 2's own
 - Custom CSS and themes
 - Blocks Discord analytics out of the box
 - Optional settings sync between devices
 
-### R9inycord's own plugins
+### R9inycord 2's own plugins
 
 | Plugin | What it does |
 |---|---|
@@ -45,10 +45,10 @@ Client mods are against Discord's Terms of Service. Accounts are rarely banned f
 
 ## Credits
 
-R9inycord is built on **[Equicord](https://github.com/Equicord/Equicord)**, which is a fork of **[Vencord](https://github.com/Vendicated/Vencord)** by Vendicated. Credit for the original mod and its plugins goes to the Equicord and Vencord contributors.
+R9inycord 2 is built on **[Equicord](https://github.com/Equicord/Equicord)**, which is a fork of **[Vencord](https://github.com/Vendicated/Vencord)** by Vendicated. Credit for the original mod and its plugins goes to the Equicord and Vencord contributors.
 
 ## License
 
-R9inycord is a modified version of Equicord and, like Equicord and Vencord, is licensed under the **GNU General Public License v3.0 or later**. See [LICENSE](LICENSE).
+R9inycord 2 is a modified version of Equicord and, like Equicord and Vencord, is licensed under the **GNU General Public License v3.0 or later**. See [LICENSE](LICENSE).
 
 This project isn't affiliated with or endorsed by Discord, Equicord or Vencord.

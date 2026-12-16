@@ -31,7 +31,7 @@ export const serviceMap: Record<string, string> = {
     revenge: "Revenge",
     record: "ReCord",
     vencord: "Vencord",
-    equicord: "R9inycord"
+    equicord: "R9inycord 2"
 };
 
 const blockedMods = ["vencord", "equicord"];

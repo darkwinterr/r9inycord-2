@@ -24,7 +24,7 @@ import { RendererSettings } from "./settings";
 import { patchTrayMenu } from "./trayMenu";
 import { IS_VANILLA } from "./utils/constants";
 
-console.log("[R9inycord] Starting up...");
+console.log("[R9inycord 2] Starting up...");
 
 // Our injector file at app/index.js
 const injectorPath = require.main!.filename;
@@ -52,7 +52,7 @@ if (!IS_VANILLA) {
         try {
             require("./hostUpdateHook").installHostUpdateHook();
         } catch (err) {
-            console.error("[R9inycord] Failed to install host update hook", err);
+            console.error("[R9inycord 2] Failed to install host update hook", err);
         }
     }
 
@@ -153,15 +153,15 @@ if (!IS_VANILLA) {
         s.set("DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING", true);
     });
 
-    process.env.DATA_DIR = join(app.getPath("userData"), "..", "R9inycord");
+    process.env.DATA_DIR = join(app.getPath("userData"), "..", "R9inycord 2");
     if (settings.plugins?.NoTrack?.disableStackDumping !== false) process.env.ELECTRON_ENABLE_STACK_DUMPING = "true";
 
     if (settings.disableBackgroundOptimization !== false) {
         app.commandLine.appendSwitch("disable-backgrounding-occluded-windows");
     }
 } else {
-    console.log("[R9inycord] Running in vanilla mode. Not loading R9inycord");
+    console.log("[R9inycord 2] Running in vanilla mode. Not loading R9inycord 2");
 }
 
-console.log("[R9inycord] Loading original Discord app.asar");
+console.log("[R9inycord 2] Loading original Discord app.asar");
 require(require.main!.filename);

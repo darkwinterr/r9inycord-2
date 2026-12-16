@@ -30,7 +30,7 @@ function UnofficialGuildModal(props: RenderModalProps) {
     return (
         <ConfirmModal
             {...props}
-            title="Unofficial R9inycord Server"
+            title="Unofficial R9inycord 2 Server"
             subtitle="The discord.gg/equicord invite and the server behind it do not belong to us. To avoid impersonators, please join our only official server at discord.gg/wKgT9j2xfN."
             confirmText="Leave Server"
             cancelText="Dismiss"
@@ -148,8 +148,8 @@ export default definePlugin({
             if (VC_SUPPORT_CHANNEL_IDS.includes(channelId) && !clicked) {
                 return Alerts.show({
                     title: "Vencord Support Channel Warning",
-                    body: "Before asking for help. Check updates and if this issue is actually caused by R9inycord!",
-                    confirmText: "R9inycord Support",
+                    body: "Before asking for help. Check updates and if this issue is actually caused by R9inycord 2!",
+                    confirmText: "R9inycord 2 Support",
                     onConfirm() {
                         NavigationRouter.transitionTo(`/channels/${GUILD_ID}/${SUPPORT_CHANNEL_ID}`);
                     },

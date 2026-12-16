@@ -61,14 +61,14 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
         { type: "separator" },
         {
             id: "equicord",
-            label: "R9inycord",
+            label: "R9inycord 2",
             submenu: [
                 {
-                    label: "About R9inycord",
+                    label: "About R9inycord 2",
                     click: () => openAboutWindow()
                 },
                 {
-                    label: "Update R9inycord",
+                    label: "Update R9inycord 2",
                     visible: !IS_UPDATER_DISABLED,
                     async click(_item, window) {
                         if (isUpdating) return;
@@ -77,19 +77,19 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                         try {
                             const updateAvailable = await updater.fetchUpdate();
                             if (!updateAvailable) {
-                                return notify(window, "No Update Available", "You are already using the latest version of R9inycord.");
+                                return notify(window, "No Update Available", "You are already using the latest version of R9inycord 2.");
                             }
 
                             const result = await updater.applyUpdate();
                             if (!result) {
-                                return notify(window, "Update Failed", "Failed to apply the update for R9inycord.");
+                                return notify(window, "Update Failed", "Failed to apply the update for R9inycord 2.");
                             }
 
-                            await notify(window, "Update Successful", "Now relaunching R9inycord to apply the update.");
+                            await notify(window, "Update Successful", "Now relaunching R9inycord 2 to apply the update.");
                             app.relaunch();
                             app.exit();
                         } catch (e) {
-                            notify(window, "Update Error", `An error occurred while updating R9inycord.\n\n${String(e)}`);
+                            notify(window, "Update Error", `An error occurred while updating R9inycord 2.\n\n${String(e)}`);
                         } finally {
                             isUpdating = false;
                         }

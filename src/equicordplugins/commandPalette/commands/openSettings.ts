@@ -29,11 +29,11 @@ export const DISCORD_SETTINGS_ROUTES: SettingsRoute[] = [
     { route: "authorized_apps", label: "Authorized Apps", keywords: ["oauth", "apps"] },
     { route: "family_center", label: "Family Center", keywords: ["family", "safety"] },
     { route: "advanced", label: "Advanced", keywords: ["developer"] },
-    { route: "equicord_main", label: "R9inycord", keywords: ["vencord"] },
-    { route: "equicord_plugins", label: "R9inycord Plugins", keywords: ["plugins"] },
-    { route: "equicord_themes", label: "R9inycord Themes", keywords: ["themes", "css"] },
-    { route: "equicord_updater", label: "R9inycord Updater", keywords: ["update"] },
-    { route: "equicord_changelog", label: "R9inycord Changelog", keywords: ["changelog", "news"] }
+    { route: "equicord_main", label: "R9inycord 2", keywords: ["vencord"] },
+    { route: "equicord_plugins", label: "R9inycord 2 Plugins", keywords: ["plugins"] },
+    { route: "equicord_themes", label: "R9inycord 2 Themes", keywords: ["themes", "css"] },
+    { route: "equicord_updater", label: "R9inycord 2 Updater", keywords: ["update"] },
+    { route: "equicord_changelog", label: "R9inycord 2 Changelog", keywords: ["changelog", "news"] }
 ];
 
 const ROUTE_ALIASES = new Map<string, string[]>([

@@ -135,7 +135,7 @@ export function Updatable(props: CommonProps) {
                 </>
             ) : (
                 <Paragraph>
-                    You're running the latest version of R9inycord.
+                    You're running the latest version of R9inycord 2.
                 </Paragraph>
             )}
         </>

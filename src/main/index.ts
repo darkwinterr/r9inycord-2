@@ -101,8 +101,8 @@ if (!IS_VANILLA && !IS_EXTENSION) {
         try {
             if (RendererSettings.store.enableReactDevtools)
                 installExt("fmkadmapgofadopljbjfkapdkoienihi")
-                    .then(() => console.info("[R9inycord] Installed React Developer Tools"))
-                    .catch(err => console.error("[R9inycord] Failed to install React Developer Tools", err));
+                    .then(() => console.info("[R9inycord 2] Installed React Developer Tools"))
+                    .catch(err => console.error("[R9inycord 2] Failed to install React Developer Tools", err));
         } catch { }
 
         initCsp();

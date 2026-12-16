@@ -536,7 +536,7 @@ function ChangelogContent() {
 
             <Heading className={Margins.top20}>Repository</Heading>
             <Paragraph className={Margins.bottom8}>
-                This is the GitHub repository where R9inycord fetches updates from.
+                This is the GitHub repository where R9inycord 2 fetches updates from.
             </Paragraph>
             <Paragraph color="text-subtle">
                 {repoPending ? (

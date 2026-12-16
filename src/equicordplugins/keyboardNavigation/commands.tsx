@@ -26,16 +26,16 @@ export interface ButtonAction {
 }
 
 export const actions: ButtonAction[] = [
-    { id: "openEquicordSettings", label: "Open R9inycord tab", callback: async () => await SettingsRouter.openUserSettings("equicord_main_panel"), registrar: "R9inycord" },
-    { id: "openPluginSettings", label: "Open Plugin tab", callback: () => SettingsRouter.openUserSettings("equicord_plugins_panel"), registrar: "R9inycord" },
-    { id: "openThemesSettings", label: "Open Themes tab", callback: () => SettingsRouter.openUserSettings("equicord_themes_panel"), registrar: "R9inycord" },
-    { id: "openUpdaterSettings", label: "Open Updater tab", callback: () => SettingsRouter.openUserSettings("equicord_updater_panel"), registrar: "R9inycord" },
-    { id: "openEquicordCloudSettings", label: "Open Cloud tab", callback: () => SettingsRouter.openUserSettings("equicord_cloud_panel"), registrar: "R9inycord" },
-    { id: "openBackupSettings", label: "Open Backup & Restore tab", callback: () => SettingsRouter.openUserSettings("equicord_backup_restore_panel"), registrar: "R9inycord" },
-    { id: "restartClient", label: "Restart Client", callback: () => relaunch(), registrar: "R9inycord" },
-    { id: "openQuickCSSFile", label: "Open Quick CSS File", callback: () => VencordNative.quickCss.openEditor(), registrar: "R9inycord" },
-    { id: "openSettingsFolder", label: "Open Settings Folder", callback: async () => showItemInFolder(await VencordNative.settings.getSettingsDir()), registrar: "R9inycord" },
-    { id: "openInGithub", label: "Open in Github", callback: async () => VencordNative.native.openExternal(await getRepo()), registrar: "R9inycord" },
+    { id: "openEquicordSettings", label: "Open R9inycord 2 tab", callback: async () => await SettingsRouter.openUserSettings("equicord_main_panel"), registrar: "R9inycord 2" },
+    { id: "openPluginSettings", label: "Open Plugin tab", callback: () => SettingsRouter.openUserSettings("equicord_plugins_panel"), registrar: "R9inycord 2" },
+    { id: "openThemesSettings", label: "Open Themes tab", callback: () => SettingsRouter.openUserSettings("equicord_themes_panel"), registrar: "R9inycord 2" },
+    { id: "openUpdaterSettings", label: "Open Updater tab", callback: () => SettingsRouter.openUserSettings("equicord_updater_panel"), registrar: "R9inycord 2" },
+    { id: "openEquicordCloudSettings", label: "Open Cloud tab", callback: () => SettingsRouter.openUserSettings("equicord_cloud_panel"), registrar: "R9inycord 2" },
+    { id: "openBackupSettings", label: "Open Backup & Restore tab", callback: () => SettingsRouter.openUserSettings("equicord_backup_restore_panel"), registrar: "R9inycord 2" },
+    { id: "restartClient", label: "Restart Client", callback: () => relaunch(), registrar: "R9inycord 2" },
+    { id: "openQuickCSSFile", label: "Open Quick CSS File", callback: () => VencordNative.quickCss.openEditor(), registrar: "R9inycord 2" },
+    { id: "openSettingsFolder", label: "Open Settings Folder", callback: async () => showItemInFolder(await VencordNative.settings.getSettingsDir()), registrar: "R9inycord 2" },
+    { id: "openInGithub", label: "Open in Github", callback: async () => VencordNative.native.openExternal(await getRepo()), registrar: "R9inycord 2" },
 
     {
         id: "openInBrowser", label: "Open in Browser", callback: async () => {
@@ -52,7 +52,7 @@ export const actions: ButtonAction[] = [
                     position: "bottom"
                 });
             }
-        }, registrar: "R9inycord"
+        }, registrar: "R9inycord 2"
     },
 
     {
@@ -77,7 +77,7 @@ export const actions: ButtonAction[] = [
             if (choice && enabled) {
                 return togglePlugin(choice, enabled.id === "enable");
             }
-        }, registrar: "R9inycord"
+        }, registrar: "R9inycord 2"
     },
 
     {
@@ -102,7 +102,7 @@ export const actions: ButtonAction[] = [
                     position: "bottom"
                 });
             }
-        }, registrar: "R9inycord"
+        }, registrar: "R9inycord 2"
     },
 
     {
@@ -114,7 +114,7 @@ export const actions: ButtonAction[] = [
                 variant: "success",
                 position: "bottom"
             });
-        }, registrar: "R9inycord"
+        }, registrar: "R9inycord 2"
     },
 
     {
@@ -123,7 +123,7 @@ export const actions: ButtonAction[] = [
 
             if (isOutdated) {
                 setTimeout(() => showNotification({
-                    title: "A R9inycord update is available!",
+                    title: "A R9inycord 2 update is available!",
                     body: "Click here to view the update",
                     permanent: true,
                     noPersist: true,
@@ -137,7 +137,7 @@ export const actions: ButtonAction[] = [
                     position: "bottom"
                 });
             }
-        }, registrar: "R9inycord"
+        }, registrar: "R9inycord 2"
     },
 
     {
@@ -157,7 +157,7 @@ export const actions: ButtonAction[] = [
             if (choice) {
                 NavigationRouter.transitionToGuild(choice.id);
             }
-        }, registrar: "R9inycord"
+        }, registrar: "R9inycord 2"
     }
 ];
 

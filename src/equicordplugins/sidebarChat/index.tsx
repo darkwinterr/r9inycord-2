@@ -553,7 +553,7 @@ const RenderPopout = ErrorBoundary.wrap(({ channel, name, windowKey }: { channel
         <PopoutWindow
             withTitleBar
             windowKey={windowKey}
-            title={name || "R9inycord"}
+            title={name || "R9inycord 2"}
             channelId={channel.id}
         >
             <div className={cl("window")}>

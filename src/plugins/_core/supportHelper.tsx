@@ -185,7 +185,7 @@ async function generateDebugInfoMessage() {
     const commonIssues = {
         "Activity Sharing Disabled": tryOrElse(() => !ShowCurrentGame.getSetting(), false),
         "Link Embeds Disabled": tryOrElse(() => !ShowEmbeds.getSetting(), false),
-        "R9inycord DevBuild": !IS_STANDALONE,
+        "R9inycord 2 DevBuild": !IS_STANDALONE,
         "Equibop DevBuild": IS_EQUIBOP && tryOrElse(() => VesktopNative.app.isDevBuild?.(), false),
         "Platform Spoofed": spoofInfo?.spoofed ?? false,
         "Has UserPlugins": Object.values(PluginMeta).some(m => m.userPlugin),
@@ -315,7 +315,7 @@ function DevBuildConfirmModal(props: RenderModalProps) {
             }}
         >
             <div>
-                <Paragraph>You are using a custom build of R9inycord, which we do not provide support for!</Paragraph>
+                <Paragraph>You are using a custom build of R9inycord 2, which we do not provide support for!</Paragraph>
 
                 <Paragraph className={Margins.top8}>
                     We only provide support for <Link href="https://equicord.org/download">official builds</Link>.
@@ -337,9 +337,9 @@ function showUnsupportedBuildModal() {
             variant="primary"
         >
             <div>
-                <Paragraph>You are using an externally updated R9inycord version, which we do not provide support for!</Paragraph>
+                <Paragraph>You are using an externally updated R9inycord 2 version, which we do not provide support for!</Paragraph>
                 <Paragraph className={Margins.top8}>
-                    Please either switch to an <Link href="https://equicord.org/download">officially supported version of R9inycord</Link>, or
+                    Please either switch to an <Link href="https://equicord.org/download">officially supported version of R9inycord 2</Link>, or
                     contact your package maintainer for support instead.
                 </Paragraph>
             </div>
@@ -401,14 +401,14 @@ export default definePlugin({
     commands: [
         {
             name: "equicord-debug",
-            description: "Send R9inycord debug info",
+            description: "Send R9inycord 2 debug info",
             // @ts-ignore
             predicate: ctx => isAnyPluginDev(UserStore.getCurrentUser()?.id) || isEquicordGuild(ctx?.guild?.id, true),
             execute: async () => ({ content: await generateDebugInfoMessage() })
         },
         {
             name: "equicord-plugins",
-            description: "Send R9inycord plugin list",
+            description: "Send R9inycord 2 plugin list",
             // @ts-ignore
             predicate: ctx => isAnyPluginDev(UserStore.getCurrentUser()?.id) || isEquicordGuild(ctx?.guild?.id, true),
             execute: async () => {
@@ -472,7 +472,7 @@ export default definePlugin({
                             onCancel={() => openSettingsTabModal(UpdaterTab!)}
                         >
                             <div>
-                                <Paragraph>You are using an outdated version of R9inycord! Chances are, your issue is already fixed.</Paragraph>
+                                <Paragraph>You are using an outdated version of R9inycord 2! Chances are, your issue is already fixed.</Paragraph>
                                 <Paragraph className={Margins.top8}>
                                     Please first update before asking for support!
                                 </Paragraph>

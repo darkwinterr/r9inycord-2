@@ -42,7 +42,7 @@ const settings = definePluginSettings({
         description: "Where to show the game activity toggle button",
         options: [
             { label: "Next to Mute/Deafen", value: "PANEL", default: true },
-            { label: "R9inycord Toolbox", value: "TOOLBOX" }
+            { label: "R9inycord 2 Toolbox", value: "TOOLBOX" }
         ],
         get hidden() {
             return !isPluginEnabled(equicordToolbox.name);

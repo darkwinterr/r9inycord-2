@@ -48,8 +48,8 @@ function EquibopSection() {
     return (
         <Flex className={Margins.bottom20} flexDirection="column" gap="1em">
             <Card variant="brand">
-                <Heading tag="h3" className={Margins.bottom8}>Equibop & R9inycord</Heading>
-                <Paragraph>Equibop and R9inycord are two separate things. This updater is for R9inycord.</Paragraph>
+                <Heading tag="h3" className={Margins.bottom8}>Equibop & R9inycord 2</Heading>
+                <Paragraph>Equibop and R9inycord 2 are two separate things. This updater is for R9inycord 2.</Paragraph>
                 <Paragraph className={Margins.top8}>
                     You receive separate popups for Equibop updates. You can also manually update by installing the <Link href="https://equibop.org/install">latest version</Link>.
                 </Paragraph>
@@ -94,14 +94,14 @@ function Updater() {
             <div className="vc-settings-switches">
                 <FormSwitch
                     title="Automatically update"
-                    description="When enabled, R9inycord will automatically download and install updates in the background without asking for confirmation. You'll need to restart Discord to apply the changes."
+                    description="When enabled, R9inycord 2 will automatically download and install updates in the background without asking for confirmation. You'll need to restart Discord to apply the changes."
                     value={settings.autoUpdate}
                     onChange={(v: boolean) => settings.autoUpdate = v}
                     hideBorder
                 />
                 <FormSwitch
                     title="Get notified when an automatic update completes"
-                    description="Receive a notification when R9inycord finishes downloading an update in the background, so you know when to restart Discord."
+                    description="Receive a notification when R9inycord 2 finishes downloading an update in the background, so you know when to restart Discord."
                     value={settings.autoUpdateNotification}
                     onChange={(v: boolean) => settings.autoUpdateNotification = v}
                     disabled={!settings.autoUpdate}
@@ -113,7 +113,7 @@ function Updater() {
 
             <Heading className={Margins.top20}>Repository</Heading>
             <Paragraph className={Margins.bottom8}>
-                This is the GitHub repository where R9inycord fetches updates from.
+                This is the GitHub repository where R9inycord 2 fetches updates from.
             </Paragraph>
             <Paragraph color="text-subtle">
                 {repoPending

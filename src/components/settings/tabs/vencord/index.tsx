@@ -194,10 +194,10 @@ function EquicordSettings() {
                     subtitle="Thank you for donating!"
                     description={
                         isEquicordDonor(user?.id) && isVencordDonor(user?.id)
-                            ? "All Vencord users can see your Vencord donor badge, and R9inycord users can see your R9inycord donor badge. To change your Vencord donor badge, contact @vending.machine. For your R9inycord donor badge, make a ticket in R9inycord's server."
+                            ? "All Vencord users can see your Vencord donor badge, and Equicord users can see your Equicord donor badge. To change your Vencord donor badge, contact @vending.machine. For your Equicord donor badge, make a ticket in Equicord's server."
                             : isVencordDonor(user?.id)
                                 ? "All Vencord users can see your badge! You can manage your perks by messaging @vending.machine."
-                                : "All R9inycord users can see your badge! You can manage your perks by making a ticket in R9inycord's server."
+                                : "All Equicord users can see your badge! You can manage your perks by making a ticket in Equicord's server."
                     }
                     cardImage={isEquicordDonor(user?.id) && !isVencordDonor(user?.id) ? EQUICORD_DONOR_IMAGE : VENNIE_DONATOR_IMAGE}
                     backgroundImage={DONOR_BACKGROUND_IMAGE}
@@ -209,7 +209,7 @@ function EquicordSettings() {
                 <SpecialCard
                     className="vc-special-card-dark"
                     title="Support the Project"
-                    description="Please consider supporting the development of R9inycord by donating!"
+                    description="Please consider supporting the development of Equicord by donating!"
                     cardImage={donateImage}
                     backgroundImage={DONOR_BACKGROUND_IMAGE}
                     backgroundColor="#232428"
@@ -221,7 +221,7 @@ function EquicordSettings() {
                 <SpecialCard
                     title="Contributions"
                     subtitle="Thank you for contributing!"
-                    description="Since you've contributed to R9inycord, you now have a cool new badge!"
+                    description="Since you've contributed to Equicord, you now have a cool new badge!"
                     cardImage={COZY_CONTRIB_IMAGE}
                     backgroundImage={CONTRIB_BACKGROUND_IMAGE}
                     backgroundColor="#EDCC87"
@@ -312,7 +312,7 @@ function EquicordSettings() {
     );
 }
 
-export default wrapTab(EquicordSettings, "R9inycord Settings");
+export default wrapTab(EquicordSettings, "R9inycord 2 Settings");
 
 export function isEquicordDonor(userId: string): boolean {
     const donorBadges = BadgeAPI.getEquicordDonorBadges(userId);

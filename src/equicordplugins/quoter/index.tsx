@@ -31,7 +31,7 @@ const settings = definePluginSettings({
     watermark: {
         type: OptionType.STRING,
         description: "Custom watermark text (max 32 characters)",
-        default: "Made with R9inycord"
+        default: "Made with R9inycord 2"
     },
     grayscale: {
         type: OptionType.BOOLEAN,

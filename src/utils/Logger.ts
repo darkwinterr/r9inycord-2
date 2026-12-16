@@ -33,12 +33,12 @@ export class Logger {
 
     private _log(level: "log" | "error" | "warn" | "info" | "debug", levelColor: string, args: any[], customFmt = "") {
         if (IS_REPORTER && IS_WEB && !IS_VESKTOP && !IS_EQUIBOP) {
-            console[level]("[R9inycord]", this.name + ":", ...args);
+            console[level]("[R9inycord 2]", this.name + ":", ...args);
             return;
         }
 
         console[level](
-            `%c R9inycord %c %c ${this.name} ${customFmt}`,
+            `%c R9inycord 2 %c %c ${this.name} ${customFmt}`,
             `background: ${levelColor}; color: black; font-weight: bold; border-radius: 5px;`,
             "",
             `background: ${this.color}; color: black; font-weight: bold; border-radius: 5px;`

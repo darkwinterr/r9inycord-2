@@ -8,18 +8,18 @@ import type { PaletteCommand } from "../api/types";
 import { BoltIcon, GearIcon, PaintIcon, RestartIcon } from "../ui/icons";
 import { openSettingsPage } from "./openSettings";
 
-const SECTION = "R9inycord";
+const SECTION = "R9inycord 2";
 
 export const equicordCommands: PaletteCommand[] = [
     {
         id: "equicord.settings",
-        title: "Open R9inycord Settings",
+        title: "Open R9inycord 2 Settings",
         section: SECTION,
         keywords: ["equicord", "vencord", "settings"],
         icon: GearIcon,
         actions: [{
             id: "run",
-            label: "Open R9inycord Settings",
+            label: "Open R9inycord 2 Settings",
             run: () => void openSettingsPage("equicord_main")
         }]
     },

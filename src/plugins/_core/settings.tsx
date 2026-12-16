@@ -92,7 +92,7 @@ interface SettingsLayoutBuilder {
 const settings = definePluginSettings({
     settingsLocation: {
         type: OptionType.SELECT,
-        description: "Where to put the R9inycord settings section",
+        description: "Where to put the R9inycord 2 settings section",
         options: [
             { label: "At the very top", value: "top" },
             { label: "Above Billing section", value: "aboveNitro", default: true },
@@ -104,7 +104,7 @@ const settings = definePluginSettings({
     },
     includeVencordInfoWhenCopying: {
         type: OptionType.BOOLEAN,
-        description: "Also copy R9inycord info (R9inycord, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page",
+        description: "Also copy R9inycord 2 info (R9inycord 2, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page",
         default: true
     }
 });
@@ -186,8 +186,8 @@ export default definePlugin({
         const equicordEntries: SettingsLayoutNode[] = [
             buildEntry({
                 key: "equicord_main",
-                title: "R9inycord",
-                panelTitle: "R9inycord Settings",
+                title: "R9inycord 2",
+                panelTitle: "R9inycord 2 Settings",
                 Component: VencordTab,
                 Icon: MainSettingsIcon
             }),
@@ -206,7 +206,7 @@ export default definePlugin({
             !IS_UPDATER_DISABLED && UpdaterTab && buildEntry({
                 key: "equicord_updater",
                 title: "Updater",
-                panelTitle: "R9inycord Updater",
+                panelTitle: "R9inycord 2 Updater",
                 Component: UpdaterTab,
                 Icon: UpdaterIcon
             }),
@@ -219,7 +219,7 @@ export default definePlugin({
             buildEntry({
                 key: "equicord_cloud",
                 title: "Cloud",
-                panelTitle: "R9inycord Cloud",
+                panelTitle: "R9inycord 2 Cloud",
                 Component: CloudTab,
                 Icon: CloudIcon
             }),
@@ -241,7 +241,7 @@ export default definePlugin({
         const equicordSection: SettingsLayoutNode = {
             key: "equicord_section",
             type: LayoutTypes.SECTION,
-            useTitle: () => "R9inycord Settings",
+            useTitle: () => "R9inycord 2 Settings",
             buildLayout: () => equicordEntries
         };
 
@@ -307,7 +307,7 @@ export default definePlugin({
     getInfoRows() {
         const { electronVersion, chromiumVersion, getVersionInfo } = this;
 
-        const rows = [`R9inycord ${gitHashShort}${getVersionInfo()}`];
+        const rows = [`R9inycord 2 ${gitHashShort}${getVersionInfo()}`];
 
         if (electronVersion) rows.push(`Electron ${electronVersion}`);
         if (chromiumVersion) rows.push(`Chromium ${chromiumVersion}`);

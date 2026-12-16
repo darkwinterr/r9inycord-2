@@ -61,7 +61,7 @@ export const patchResourcesDir = (resources: string, patcherJsPath: string): boo
             try {
                 undo[i]();
             } catch (cleanupErr) {
-                console.error("[R9inycord] Rollback step failed", cleanupErr);
+                console.error("[R9inycord 2] Rollback step failed", cleanupErr);
             }
         }
         throw err;
@@ -103,14 +103,14 @@ export const findStaleSibling = (currentExeDir: string): string | null => {
             try {
                 isDir = statSync(join(discordPath, name)).isDirectory();
             } catch (statErr) {
-                console.error("[R9inycord] Skipping unreadable sibling", name, statErr);
+                console.error("[R9inycord 2] Skipping unreadable sibling", name, statErr);
                 continue;
             }
             if (!isDir) continue;
             if (isNewer(name, latest)) latest = name;
         }
     } catch (err) {
-        console.error("[R9inycord] Failed to scan for sibling versions", err);
+        console.error("[R9inycord 2] Failed to scan for sibling versions", err);
         return null;
     }
 

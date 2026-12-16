@@ -482,7 +482,7 @@ export function Palette({ onClose, initialPage }: PaletteProps) {
 
     const footerHint = recordingFor
         ? "Press a key combo, Backspace to clear, Esc to cancel"
-        : currentPage?.title ?? "R9inycord";
+        : currentPage?.title ?? "R9inycord 2";
 
     return (
         <div

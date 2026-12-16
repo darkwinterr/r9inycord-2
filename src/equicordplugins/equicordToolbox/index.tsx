@@ -64,7 +64,7 @@ function VencordPopoutButton() {
                     ref={buttonRef}
                     className="vc-toolbox-btn"
                     onClick={() => setShow(v => !v)}
-                    tooltip={isShown ? null : "R9inycord Toolbox"}
+                    tooltip={isShown ? null : "R9inycord 2 Toolbox"}
                     icon={Icon}
                     selected={isShown}
                 />
@@ -76,7 +76,7 @@ function VencordPopoutButton() {
 migratePluginSettings("EquicordToolbox", "VencordToolbox");
 export default definePlugin({
     name: "EquicordToolbox",
-    description: "Adds a button next to the inbox button in the channel header that houses R9inycord quick actions",
+    description: "Adds a button next to the inbox button in the channel header that houses R9inycord 2 quick actions",
     tags: ["Voice", "Accessibility"],
     authors: [Devs.Ven, Devs.AutumnVN],
     dependencies: ["HeaderBarAPI"],

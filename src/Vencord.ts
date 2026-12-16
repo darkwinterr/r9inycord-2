@@ -135,7 +135,7 @@ async function runUpdateCheck() {
                 notifiedForUpdatesThisSession = true;
 
                 showNotice(
-                    "R9inycord has been updated!",
+                    "R9inycord 2 has been updated!",
                     "Restart",
                     relaunch
                 );
@@ -147,7 +147,7 @@ async function runUpdateCheck() {
         notifiedForUpdatesThisSession = true;
 
         showNotice(
-            "A new version of R9inycord is available!",
+            "A new version of R9inycord 2 is available!",
             "View Update",
             () => openSettingsTabModal(UpdaterTab!)
         );
@@ -178,7 +178,7 @@ async function init() {
                 "Webpack has finished initialising, but some patches haven't been applied yet.",
                 "This might be expected since some Modules are lazy loaded, but please verify",
                 "that all plugins are working as intended.",
-                "You are seeing this warning because this is a Development build of R9inycord.",
+                "You are seeing this warning because this is a Development build of R9inycord 2.",
                 "\nThe following patches have not been applied:",
                 "\n\n" + pendingPatches.map(p => `${p.plugin}: ${p.find}`).join("\n")
             );

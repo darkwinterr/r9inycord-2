@@ -181,7 +181,7 @@ const settings = definePluginSettings({
         restartNeeded: true,
         options: [
             {
-                label: "R9inycord",
+                label: "R9inycord 2",
                 value: "equicord",
                 default: true
             },

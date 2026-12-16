@@ -11,4 +11,4 @@ export { gitHash, gitRemote };
 
 export const gitHashShort = gitHash.slice(0, 9);
 export const VENCORD_USER_AGENT = `Equicord/${gitHash}${gitRemote ? ` (https://github.com/${gitRemote})` : ""}`;
-export const VENCORD_USER_AGENT_HASHLESS = `R9inycord${gitRemote ? ` (https://github.com/${gitRemote})` : ""}`;
+export const VENCORD_USER_AGENT_HASHLESS = `R9inycord 2${gitRemote ? ` (https://github.com/${gitRemote})` : ""}`;

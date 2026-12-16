@@ -15,7 +15,7 @@ const rootTitle = { base: null as string | null };
 export const settings = definePluginSettings({
     title: {
         type: OptionType.STRING,
-        default: "R9inycord",
+        default: "R9inycord 2",
         description: "Window title prefix",
         onChange: setTitle,
     },

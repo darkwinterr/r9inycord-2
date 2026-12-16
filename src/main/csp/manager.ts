@@ -85,7 +85,7 @@ async function addCspRule(_: IpcMainInvokeEvent, url: string | string[], directi
     const { checkboxChecked, response } = await dialog.showMessageBox({
         ...getMessage(domain, directives, isPlugin, callerName),
         type: isPlugin ? "info" : "warning",
-        title: "R9inycord Host Permissions",
+        title: "R9inycord 2 Host Permissions",
         buttons: ["Cancel", "Allow"],
         defaultId: 0,
         cancelId: 0,
