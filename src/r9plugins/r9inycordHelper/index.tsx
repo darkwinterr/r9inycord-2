@@ -149,7 +149,7 @@ export default definePlugin({
             if (!selfId || isAnyPluginDev(selfId)) return;
             if (VC_SUPPORT_CHANNEL_IDS.includes(channelId) && !clicked) {
                 return Alerts.show({
-                    title: "Vencord Support Channel Warning",
+                    title: "Support Channel Warning",
                     body: "Before asking for help. Check updates and if this issue is actually caused by R9inycord 2!",
                     confirmText: "R9inycord 2 Support",
                     onConfirm() {

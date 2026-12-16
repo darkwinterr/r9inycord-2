@@ -190,9 +190,9 @@ function EquicordSettings() {
                     subtitle="Thank you for donating!"
                     description={
                         isEquicordDonor(user?.id) && isVencordDonor(user?.id)
-                            ? "All Vencord users can see your Vencord donor badge. To change it, contact @vending.machine."
+                            ? "Thank you for supporting R9inycord 2!"
                             : isVencordDonor(user?.id)
-                                ? "All Vencord users can see your badge! You can manage your perks by messaging @vending.machine."
+                                ? "Thank you for supporting R9inycord 2!"
                                 : "Thank you for supporting R9inycord 2!"
                     }
                     cardImage={isEquicordDonor(user?.id) && !isVencordDonor(user?.id) ? EQUICORD_DONOR_IMAGE : VENNIE_DONATOR_IMAGE}

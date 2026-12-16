@@ -136,14 +136,14 @@ function BadgeDirectoryDetailContent({
                     title={donorType === "equicord" ? undefined : "Donations"}
                     subtitle={isSelf
                         ? "Thank you for donating!"
-                        : donorType === "equicord" ? "This user is a donor!" : "This user is a Vencord donor!"}
+                        : donorType === "equicord" ? "This user is a donor!" : "This user is a donor!"}
                     description={isSelf
                         ? (donorType === "equicord"
                             ? "Thank you for your support!"
                             : "Manage your perks by messaging @vending.machine.")
                         : (donorType === "equicord"
                             ? "Support R9inycord 2 to get your own badge and perks!"
-                            : "Support Vencord to get your own badge and perks!")}
+                            : "Support R9inycord 2 to get your own badge and perks!")}
                     cardImage={donorType === "equicord" ? EQUICORD_DONOR_IMAGE : VENNIE_DONATOR_IMAGE}
                     backgroundImage={DONOR_BACKGROUND_IMAGE}
                     backgroundColor={donorType === "equicord" ? "#232428" : "#ED87A9"}

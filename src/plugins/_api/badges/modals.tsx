@@ -32,7 +32,7 @@ export function VencordDonorModal() {
                     >
                         <Flex justifyContent="center" alignItems="center" gap="0.5em">
                             <Heart />
-                            Vencord Donor
+                            Donor
                         </Flex>
                     </Heading>
                 }
@@ -54,10 +54,10 @@ export function VencordDonorModal() {
                     </Flex>
                     <div style={{ padding: "1em" }}>
                         <Paragraph>
-                            This Badge is a special perk for Vencord Donors
+                            This badge is a special perk for donors
                         </Paragraph>
                         <Paragraph className={Margins.top20}>
-                            Please consider supporting the development of Vencord by becoming a donor. It would mean a lot!!
+                            Please consider supporting the development of R9inycord 2. It would mean a lot!
                         </Paragraph>
                     </div>
                 </div>

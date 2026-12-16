@@ -23,7 +23,6 @@ import { openContributorModal } from "@components/settings/tabs";
 import { Devs } from "@utils/constants";
 import { copyWithToast } from "@utils/discord";
 import { Logger } from "@utils/Logger";
-import { shouldShowContributorBadge } from "@utils/misc";
 import definePlugin from "@utils/types";
 import { ContextMenuApi, Menu, showToast, UserStore } from "@webpack/common";
 
@@ -31,18 +30,6 @@ import Plugins, { PluginMeta } from "~plugins";
 
 import { BadgeDirectoryDetail } from "./BadgeDirectoryDetail";
 import { EquicordDonorModal, EquicordTranslatorModal, VencordDonorModal } from "./modals";
-
-const ContributorBadge: ProfileBadge = {
-    id: "vencord_contributor_badge",
-    description: "Vencord Contributor",
-    infoLabel: "Vencord",
-    rarity: BadgeRarity.MYTHIC,
-    iconSrc: "https://cdn.discordapp.com/emojis/1562267648857997356.webp?size=128",
-    largeIconSrc: "https://cdn.discordapp.com/emojis/1562267648857997356.webp?size=512",
-    position: BadgePosition.START,
-    shouldShow: ({ userId }) => shouldShowContributorBadge(userId),
-    onClick: (_, { userId }) => openContributorModal(UserStore.getUser(userId))
-};
 
 const UserPluginContributorBadge: ProfileBadge = {
     id: "user_plugin_contributor_badge",
@@ -84,15 +71,8 @@ let directoryState = {} as {
     isViewingOtherUser?: boolean;
 };
 
-async function loadBadges(url: string, noCache = false) {
-    const init = {} as RequestInit;
-    if (noCache) init.cache = "no-cache";
-
-    return await fetch(url, init).then(r => r.json());
-}
-
 async function loadAllBadges(noCache = false) {
-    const vencordBadges = await loadBadges("https://badges.vencord.dev/badges.json", noCache);
+    const vencordBadges = {};
     const equicordBadges = {};
 
     DonorBadges = vencordBadges;
@@ -227,7 +207,7 @@ export default definePlugin({
         }
     },
 
-    userProfileBadges: [ContributorBadge, UserPluginContributorBadge],
+    userProfileBadges: [UserPluginContributorBadge],
 
     async start() {
         await loadAllBadges();
@@ -327,7 +307,7 @@ export default definePlugin({
                 largeIconSrc,
                 description: badge.tooltip,
                 name: badge.tooltip,
-                infoLabel: "Vencord Donor",
+                infoLabel: "Donor",
                 rarity: BadgeRarity.MYTHIC,
                 position: BadgePosition.START,
                 props: {
