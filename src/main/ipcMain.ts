@@ -70,6 +70,11 @@ function getThemeData(fileName: string) {
 
 ipcMain.handle(IpcEvents.OPEN_QUICKCSS, () => shell.openPath(QUICK_CSS_PATH));
 
+ipcMain.handle(IpcEvents.RELAUNCH_APP, () => {
+    app.relaunch();
+    app.exit(0);
+});
+
 ipcMain.handle(IpcEvents.OPEN_EXTERNAL, (_, url) => {
     try {
         var { protocol } = new URL(url);

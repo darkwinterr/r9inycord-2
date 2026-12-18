@@ -18,6 +18,7 @@
 
 export const enum IpcEvents {
     INIT_FILE_WATCHERS = "VencordInitFileWatchers",
+    RELAUNCH_APP = "R9RelaunchApp",
     QUICK_CSS_UPDATE = "VencordQuickCssUpdate",
     OPEN_QUICKCSS = "VencordOpenQuickCss",
     GET_QUICK_CSS = "VencordGetQuickCss",

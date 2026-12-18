@@ -73,11 +73,13 @@ window.VencordNative = {
     },
 
     updater: {
-        getRepo: async () => ({ ok: true, value: "https://github.com/Equicord/Equicord" }),
+        getRepo: async () => ({ ok: true, value: "https://github.com/r9inly/r9inycord-2" }),
         getUpdates: async () => ({ ok: true, value: [] }),
         fetchUpdate: async () => ({ ok: true, value: false }),
         applyUpdate: async () => ({ ok: true, value: true }),
     },
+
+    relaunchApp: async () => location.reload(),
 
     quickCss: {
         get: () => DataStore.get("VencordQuickCss").then(s => s ?? ""),

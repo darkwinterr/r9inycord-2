@@ -53,6 +53,10 @@ export default {
         applyUpdate: () => invoke<IpcRes<boolean>>(IpcEvents.UPDATER_APPLY_UPDATE),
     },
 
+    // Restart Discord from the main process. Discord's own relaunch goes through its launcher,
+    // which closes Discord without reopening it on some installs.
+    relaunchApp: () => invoke<void>(IpcEvents.RELAUNCH_APP),
+
     settings: {
         get: () => sendSync<Settings>(IpcEvents.GET_SETTINGS),
         set: (settings: Settings, pathToNotify?: string) => invoke<void>(IpcEvents.SET_SETTINGS, settings, pathToNotify),

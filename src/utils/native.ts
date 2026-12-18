@@ -17,8 +17,13 @@
 */
 
 export function relaunch() {
-    if (IS_DISCORD_DESKTOP)
-        window.DiscordNative.app.relaunch();
+    if (IS_DISCORD_DESKTOP) {
+        // Restart from R9inycord 2's own main process; fall back to Discord's relaunch if that isn't available
+        if (typeof VencordNative?.relaunchApp === "function")
+            VencordNative.relaunchApp().catch(() => window.DiscordNative.app.relaunch());
+        else
+            window.DiscordNative.app.relaunch();
+    }
     else if (IS_VESKTOP || IS_EQUIBOP)
         window.VesktopNative.app.relaunch();
     else
