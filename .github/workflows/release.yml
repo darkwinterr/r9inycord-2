@@ -104,3 +104,18 @@ jobs:
                   GH_REPO: ${{ github.repository }}
                   TAG: ${{ inputs.tag || format('v2.0.{0}', github.run_number) }}
               run: gh release edit "$TAG" --draft=false --latest
+            - name: Announce it in Discord
+              env:
+                  HOOK: ${{ secrets.DISCORD_WEBHOOK }}
+                  TAG: ${{ inputs.tag || format('v2.0.{0}', github.run_number) }}
+                  CHANGE: ${{ github.event.head_commit.message }}
+              run: |
+                  # Posts to the public #updates channel. Does nothing until the DISCORD_WEBHOOK secret is added.
+                  [ -z "$HOOK" ] && { echo "No Discord webhook set, skipping."; exit 0; }
+                  WHAT=$(printf '%s' "$CHANGE" | head -1 | sed -E 's/^[Uu]pstream: *//')
+                  case "$WHAT" in *[Ee]quicord*|*[Vv]encord*|*[Uu]pstream*|"") WHAT="Fixes and improvements." ;; esac
+                  jq -n --arg t "💜 R9inycord 2 $TAG is out" \
+                    --arg d "$WHAT"$'\n\n'"R9inycord 2 updates itself. New here? [Download it](https://r9inly.github.io/r9inycord/#install)." \
+                    --arg u "https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" \
+                    '{username: "R9inycord Updates", embeds: [{title: $t, description: $d, url: $u, color: 8940479}]}' \
+                    | curl -fsS -H "Content-Type: application/json" -d @- "$HOOK" >/dev/null || echo "Discord post failed (not fatal)."
