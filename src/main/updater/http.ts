@@ -40,23 +40,34 @@ async function githubGet<T = any>(endpoint: string) {
     });
 }
 
-async function listUpdates() {
-    const data = await githubGet(`/compare/${gitHash}...HEAD`);
+// Compare against the latest release, not the newest commit: commits that don't ship a new build
+// (README, workflow or website changes) must never show up as updates.
+async function latestRelease() {
+    return githubGet<{ tag_name: string; assets: { name: string; browser_download_url: string; }[]; }>("/releases/latest");
+}
 
-    return data.commits.map((c: any) => ({
-        hash: c.sha,
-        author: c.author?.login ?? c.commit?.author?.name ?? "Unknown Author",
-        message: c.commit.message.split("\n")[0]
-    }));
+async function listUpdates() {
+    const release = await latestRelease();
+    const data = await githubGet(`/compare/${gitHash}...${release.tag_name}`);
+
+    return data.commits
+        .filter((c: any) => !/\[skip ci\]/i.test(c.commit.message))
+        .map((c: any) => ({
+            hash: c.sha,
+            author: c.author?.login ?? c.commit?.author?.name ?? "Unknown Author",
+            message: c.commit.message.split("\n")[0]
+        }));
 }
 
 async function fetchUpdate() {
-    const { ahead_by } = await githubGet(`/compare/${gitHash}...HEAD`);
+    const release = await latestRelease();
+    const { ahead_by } = await githubGet(`/compare/${gitHash}...${release.tag_name}`);
     if (!ahead_by)
         return false;
 
-    const data = await githubGet("/releases/latest");
-    const asset = data.assets.find(a => a.name === ASAR_FILE);
+    const asset = release.assets.find(a => a.name === ASAR_FILE);
+    if (!asset)
+        return false;
     PendingUpdate = asset.browser_download_url;
 
     return true;
